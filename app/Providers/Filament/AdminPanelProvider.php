@@ -32,8 +32,8 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('PT. Paluta Inti Sawit')
             ->darkMode(true) 
             ->colors([
-                'primary' => '#E91E63', // Warna Pink Neon sesuai Figma
-                'gray' => Color::Slate,  // Warna background gelap kebiruan (Slate)
+                'primary' => '#E91E63', // Magenta Figma
+                'gray' => \Filament\Support\Colors\Color::Slate, 
             ])
             ->font('Inter')
             ->favicon(asset('images/favicon.png'))
@@ -46,8 +46,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+               \App\Filament\Widgets\OperationalDashboard::class, // Kartu-kartu status (Atas)
+               \App\Filament\Widgets\LossesChart::class,          // Grafik batang (Bawah)
             ])
             ->middleware([
                 EncryptCookies::class,
