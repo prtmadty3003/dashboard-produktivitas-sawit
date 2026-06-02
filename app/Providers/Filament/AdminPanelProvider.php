@@ -21,23 +21,30 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
 {
-   public function panel(Panel $panel): Panel
-{
-    return $panel
-        ->default()
-        ->id('admin')
-        ->path('admin')
-        ->login() // <--- TAMBAHKAN BARIS INI UNTUK MENGAKTIFKAN HALAMAN LOGIN
-        ->colors([
-            'primary' => Color::Amber,
-        ])
-        // ... (kode lainnya biarkan saja)
-            ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
-            ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
+    public function panel(Panel $panel): Panel
+    {
+        return $panel
+            ->default()
+            ->id('admin')
+            ->path('admin')
+            ->login()
+            /* Konsep Visual Figma - PT. Paluta Inti Sawit */
+            ->brandName('PT. Paluta Inti Sawit')
+            ->darkMode(true) 
+            ->colors([
+                'primary' => '#E91E63', // Warna Pink Neon sesuai Figma
+                'gray' => Color::Slate,  // Warna background gelap kebiruan (Slate)
+            ])
+            ->font('Inter')
+            ->favicon(asset('images/favicon.png'))
+            
+            /* Konfigurasi Discover */
+            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
+            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\Filament\Admin\Widgets')
+            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
                 FilamentInfoWidget::class,
